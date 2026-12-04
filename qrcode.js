@@ -1250,3 +1250,55 @@ window.makeQR=function(text,level){var q=new QRCode(-1,L[level||"M"]);q.addData(
 window.qrSvg=function(text,level){var q=window.makeQR(text,level),n=q.getModuleCount(),p="";for(var r=0;r<n;r++)for(var c=0;c<n;c++)if(q.isDark(r,c))p+="M"+c+" "+r+"h1v1h-1z";return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 '+(n+4)+" "+(n+4)+'" shape-rendering="crispEdges" role="img" aria-label="Kode QR"><rect x="-2" y="-2" width="'+(n+4)+'" height="'+(n+4)+'" fill="#fff"/><path d="'+p+'" fill="#000"/></svg>'};
 window.renderQRs=function(root){(root||document).querySelectorAll("[data-qr]").forEach(function(el){try{el.innerHTML=window.qrSvg(el.getAttribute("data-qr"),"M")}catch(e){el.textContent=""}})};
 })();
+
+/* Gambar kartu member (PNG) dari tampilan kartu di layar */
+(function(){
+window.cardToPng=async function(card){
+  var r=card.getBoundingClientRect(),W=1200,k=W/r.width,H=Math.round(r.height*k),cs=getComputedStyle(card);
+  var bg=cs.getPropertyValue("--cbg").trim()||"#f9efe6",ac=cs.getPropertyValue("--cac").trim()||"#c8582a";
+  var cv=document.createElement("canvas");cv.width=W;cv.height=H;var x=cv.getContext("2d");
+  try{await Promise.all([document.fonts.load('600 40px "Dancing Script"'),document.fonts.load("800 40px Figtree"),document.fonts.load("700 40px Figtree"),document.fonts.load("600 40px Figtree"),document.fonts.load("700 40px Fraunces")])}catch(e){}
+  function load(src){return new Promise(function(res){var i=new Image();i.onload=function(){res(i)};i.onerror=function(){res(null)};i.src=src})}
+  function rel(el){var b=el.getBoundingClientRect();return{x:(b.left-r.left)*k,y:(b.top-r.top)*k,w:b.width*k,h:b.height*k}}
+  x.fillStyle=bg;x.fillRect(0,0,W,H);
+  var bgi=card.querySelector(".mc-bgimg");
+  if(bgi){var im=await load(bgi.src);if(im){var s=Math.max(W/im.width,H/im.height),w=im.width*s,h=im.height*s;x.drawImage(im,(W-w)/2,(H-h)/2,w,h)}}
+  var dec=card.querySelector(".mc-decor");
+  if(dec){var s2=Math.min(W/1050,H/600);x.save();x.translate((W-1050*s2)/2,(H-600*s2)/2);x.scale(s2,s2);x.globalAlpha=.32;x.fillStyle=ac;
+    dec.querySelectorAll("circle").forEach(function(c){x.beginPath();x.arc(+c.getAttribute("cx"),+c.getAttribute("cy"),+c.getAttribute("r"),0,6.2832);x.fill()});
+    dec.querySelectorAll("path").forEach(function(p){x.fill(new Path2D(p.getAttribute("d")))});x.restore()}
+  function setFont(el){var c=getComputedStyle(el);x.font=c.fontWeight+" "+(parseFloat(c.fontSize)*k)+"px "+c.fontFamily;if("letterSpacing" in x){var ls=parseFloat(c.letterSpacing);x.letterSpacing=(isNaN(ls)?0:ls*k)+"px"}return c}
+  function txt(el,color,alpha){if(!el||!el.textContent)return;var b=rel(el),c=setFont(el),t=el.textContent,al=c.textAlign,px=b.x;
+    if(x.measureText(t).width>b.w+1){while(t.length>1&&x.measureText(t+"…").width>b.w)t=t.slice(0,-1);t+="…"}
+    x.textBaseline="middle";if(al==="center"){x.textAlign="center";px+=b.w/2}else if(al==="right"||al==="end"){x.textAlign="right";px+=b.w}else x.textAlign="left";
+    x.globalAlpha=alpha||1;x.fillStyle=color;x.fillText(t,px,b.y+b.h/2);x.globalAlpha=1}
+  var logoImg=card.querySelector(".mc-logo img");
+  if(logoImg){var li=await load(logoImg.src);if(li){var b=rel(logoImg);x.drawImage(li,b.x,b.y,b.w,b.h)}}
+  else{var blob=card.querySelector(".mc-blob");if(blob){var bb=rel(blob),R=function(a,b2){return[a,b2]};
+    var rx=[.58,.42,.52,.48],ry=[.55,.48,.52,.45],X=bb.x,Y=bb.y,w2=bb.w,h2=bb.h;x.fillStyle=ac;x.beginPath();
+    x.moveTo(X+rx[0]*w2,Y);x.lineTo(X+w2-rx[1]*w2,Y);x.ellipse(X+w2-rx[1]*w2,Y+ry[1]*h2,rx[1]*w2,ry[1]*h2,0,-Math.PI/2,0);
+    x.lineTo(X+w2,Y+h2-ry[2]*h2);x.ellipse(X+w2-rx[2]*w2,Y+h2-ry[2]*h2,rx[2]*w2,ry[2]*h2,0,0,Math.PI/2);
+    x.lineTo(X+rx[3]*w2,Y+h2);x.ellipse(X+rx[3]*w2,Y+h2-ry[3]*h2,rx[3]*w2,ry[3]*h2,0,Math.PI/2,Math.PI);
+    x.lineTo(X,Y+ry[0]*h2);x.ellipse(X+rx[0]*w2,Y+ry[0]*h2,rx[0]*w2,ry[0]*h2,0,Math.PI,Math.PI*1.5);x.closePath();x.fill();
+    var be=blob.querySelector("b"),sm=blob.querySelector("small"),maxW=bb.w*.88,lines=[],cur="";
+    if(be){var c2=setFont(be),fs=parseFloat(c2.fontSize)*k,lh=fs*1.05;be.textContent.split(" ").forEach(function(wd){var tt=cur?cur+" "+wd:wd;if(cur&&x.measureText(tt).width>maxW){lines.push(cur);cur=wd}else cur=tt});if(cur)lines.push(cur);
+      var br=rel(be),top=br.y+br.h/2-lines.length*lh/2;x.fillStyle=bg;x.textBaseline="middle";x.textAlign="center";lines.forEach(function(l,i){x.fillText(l,bb.x+bb.w/2,top+lh*i+lh/2)})}
+    if(sm)txt(sm,bg,.9)}}
+  var ti=card.querySelector(".mc-script");txt(ti,ac);txt(card.querySelector(".mc-main"),ac);
+  txt(card.querySelector(".mc-name"),ac);txt(card.querySelector(".mc-code"),ac);
+  card.querySelectorAll(".mc-foot span").forEach(function(sp){txt(sp,ac)});
+  var qe=card.querySelector(".mc-qr");
+  if(qe&&!qe.hidden&&qe.getAttribute("data-qr")&&window.makeQR){var q=window.makeQR(qe.getAttribute("data-qr"),"M"),n=q.getModuleCount(),b3=rel(qe),pad=parseFloat(getComputedStyle(qe).paddingLeft)*k,mod=(b3.w-2*pad)/(n+4),rad=b3.w*.06;
+    x.fillStyle="#fff";x.beginPath();x.moveTo(b3.x+rad,b3.y);x.arcTo(b3.x+b3.w,b3.y,b3.x+b3.w,b3.y+b3.h,rad);x.arcTo(b3.x+b3.w,b3.y+b3.h,b3.x,b3.y+b3.h,rad);x.arcTo(b3.x,b3.y+b3.h,b3.x,b3.y,rad);x.arcTo(b3.x,b3.y,b3.x+b3.w,b3.y,rad);x.closePath();x.fill();
+    x.fillStyle="#000";for(var rr=0;rr<n;rr++)for(var cc=0;cc<n;cc++)if(q.isDark(rr,cc))x.fillRect(b3.x+pad+(cc+2)*mod,b3.y+pad+(rr+2)*mod,mod+.6,mod+.6)}
+  return new Promise(function(res){cv.toBlob(res,"image/png")});
+};
+window.cardActions=function(){
+  var card=document.querySelector(".mcard");if(!card)return;
+  var name="kartu-member-"+((card.querySelector(".mc-code")||{}).textContent||"").replace(/[^A-Za-z0-9_-]+/g,"")+".png";
+  async function save(){var blob=await window.cardToPng(card),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},4000)}
+  async function share(){var blob=await window.cardToPng(card),f=new File([blob],name,{type:"image/png"});if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:"Kartu Member"})}catch(e){}}else save()}
+  document.querySelectorAll("[data-card-save]").forEach(function(b){b.addEventListener("click",function(){b.disabled=true;save().finally(function(){b.disabled=false})})});
+  document.querySelectorAll("[data-card-share]").forEach(function(b){if(!(navigator.canShare&&navigator.share)){b.hidden=true;return}b.addEventListener("click",function(){b.disabled=true;share().finally(function(){b.disabled=false})})});
+};
+})();

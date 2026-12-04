@@ -405,3 +405,6 @@ dialog.modal{border:0;border-radius:20px;padding:0;width:min(560px,94vw);max-hei
 .mc-qr{right:4.5%;top:33%;width:21cqw;height:21cqw;background:#fff;border-radius:6%;padding:.8cqw;box-sizing:border-box;line-height:0}
 .mc-qr svg{width:100%;height:100%;display:block}
 .mc-qr[hidden]{display:none}
+.card-hello{font:600 20px Fraunces,Georgia,serif;text-align:center;margin:6px 0 16px}
+.card-tip{text-align:center;margin-top:12px}
+.card-page .card-bar{margin:18px 0 0}
