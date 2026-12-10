@@ -408,3 +408,16 @@ dialog.modal{border:0;border-radius:20px;padding:0;width:min(560px,94vw);max-hei
 .card-hello{font:600 20px Fraunces,Georgia,serif;text-align:center;margin:6px 0 16px}
 .card-tip{text-align:center;margin-top:12px}
 .card-page .card-bar{margin:18px 0 0}
+
+/* Tentang sistem */
+.svc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:12px}
+.svc{display:grid;gap:6px;align-content:start;padding:16px;border:1px solid var(--line,#dbe8ea);border-radius:14px;background:#fff;border-left:6px solid #7ac29a}
+.svc small{color:var(--ink-soft,#4f6d75);font-weight:600;text-transform:uppercase;letter-spacing:.04em;font-size:.72rem}
+.svc-main{font:600 1.15rem Fraunces,Georgia,serif;overflow-wrap:anywhere}
+.svc-detail{color:var(--ink-soft,#4f6d75);font-size:.9rem;overflow-wrap:anywhere}
+.svc-detail:empty{display:none}
+.svc-chip{justify-self:start;border-radius:999px;padding:4px 12px;font:700 .82rem Figtree,sans-serif;background:#e3f4ea;color:#1b6b3a}
+.svc-warn{border-left-color:#e8b04a}.svc-warn .svc-chip{background:#fff1d4;color:#8a5a00}
+.svc-danger{border-left-color:#d9534f}.svc-danger .svc-chip{background:#fde4e2;color:#a1231f}
+.svc-none{border-left-color:#c3d2d5}.svc-none .svc-chip{background:#edf2f3;color:#5b747b}
+.reminder ul{margin:6px 0;padding-left:20px}.reminder a{font-weight:600}
