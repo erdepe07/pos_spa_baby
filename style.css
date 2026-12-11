@@ -436,3 +436,4 @@ dialog.modal{border:0;border-radius:20px;padding:0;width:min(560px,94vw);max-hei
 .price-group li{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px dashed #cfe0e2}
 .price-group li:last-child{border-bottom:0}
 .price-group b{font-weight:700}
+.about-row div .about-paid{font-size:.82rem;color:#4f6d75;font-weight:600}
