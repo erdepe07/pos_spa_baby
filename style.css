@@ -437,3 +437,32 @@ dialog.modal{border:0;border-radius:20px;padding:0;width:min(560px,94vw);max-hei
 .price-group li:last-child{border-bottom:0}
 .price-group b{font-weight:700}
 .about-row div .about-paid{font-size:.82rem;color:#4f6d75;font-weight:600}
+
+/* Invoice langganan (cetak) */
+.sinv-page{background:#e9f0f1;padding:18px}
+.sinv-bar{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:16px}
+.sinv{--inv:#c8582a;width:min(100%,794px);margin:0 auto;background:#fff;padding:40px 44px;box-shadow:0 8px 30px rgba(23,65,75,.14);border-radius:6px;color:#23363c;box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.sinv-head{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;padding-bottom:20px;border-bottom:4px solid var(--inv)}
+.sinv-brand{display:flex;gap:14px;align-items:center}
+.sinv-brand img{max-height:64px;max-width:120px;object-fit:contain}
+.sinv-brand div{display:grid;gap:2px}.sinv-brand strong{font-size:1.15rem}.sinv-brand span,.sinv-parties span{color:#5b747b;font-size:.9rem}
+.sinv-title{text-align:right}.sinv-title h1{margin:0;font:800 2.2rem/1 Figtree,sans-serif;letter-spacing:.06em;color:var(--inv)}
+.sinv-state{display:inline-block;margin-top:10px;padding:4px 14px;border-radius:999px;font:800 .78rem Figtree,sans-serif;letter-spacing:.08em;border:2px solid currentColor}
+.sinv-due{color:#b86a00}.sinv-overdue{color:#b3261e}
+.sinv-meta{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:22px 0;padding:14px 16px;background:#f7f2ee;border-radius:10px}
+.sinv-meta small,.sinv-parties small{display:block;color:#7a8d92;font-weight:600;text-transform:uppercase;letter-spacing:.05em;font-size:.7rem;margin-bottom:3px}
+.sinv-parties{display:flex;gap:40px;margin-bottom:22px}.sinv-parties div{display:grid;gap:2px}
+.sinv-table{width:100%;border-collapse:collapse;margin-top:6px}
+.sinv-table th{background:var(--inv);color:#fff;text-align:left;padding:10px 12px;font-size:.82rem;letter-spacing:.04em}
+.sinv-table th:first-child{border-radius:8px 0 0 8px}.sinv-table th:last-child{border-radius:0 8px 8px 0}
+.sinv-table td{padding:12px;border-bottom:1px solid #e6eef0;vertical-align:top;font-size:.93rem}
+.sinv-table td span{display:block;color:#5b747b;font-size:.85rem}
+.sinv .r{text-align:right;white-space:nowrap}
+.sinv-total{margin:16px 0 0 auto;width:min(100%,320px);display:grid;gap:6px}
+.sinv-total div{display:flex;justify-content:space-between;gap:20px;padding:6px 0}
+.sinv-total .grand{border-top:2px solid var(--inv);margin-top:4px;padding-top:12px;font-size:1.1rem}.sinv-total .grand b{color:var(--inv);font-size:1.35rem}
+.sinv-pay{margin-top:26px;padding:16px 18px;border:1px dashed var(--inv);border-radius:12px}
+.sinv-pay h2{margin:0 0 8px;font-size:1rem;color:var(--inv)}.sinv-pay p{margin:0 0 8px}.sinv-note{color:#5b747b;font-size:.85rem;margin:0}
+.sinv-foot{margin-top:26px;padding-top:12px;border-top:1px solid #e6eef0;text-align:center;color:#8aa0a5;font-size:.78rem}
+@media(max-width:640px){.sinv{padding:22px 18px}.sinv-head{flex-direction:column}.sinv-title{text-align:left}.sinv-meta{grid-template-columns:1fr 1fr}.sinv-parties{flex-direction:column;gap:14px}}
+@media print{@page{size:A4;margin:12mm}.sinv-page{background:#fff;padding:0}.sinv{box-shadow:none;border-radius:0;padding:0;width:100%}.no-print{display:none!important}}
