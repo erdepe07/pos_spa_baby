@@ -425,3 +425,6 @@ dialog.modal{border:0;border-radius:20px;padding:0;width:min(560px,94vw);max-hei
 .about-legend .dot{width:10px;height:10px;box-shadow:none;animation:none;margin-right:-8px}
 @keyframes dotpulse{0%,100%{box-shadow:0 0 0 3px rgba(47,183,96,.25)}50%{box-shadow:0 0 0 6px rgba(47,183,96,.08)}}
 @media(prefers-reduced-motion:reduce){.dot-green{animation:none}}
+.about-total{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:6px 14px;margin-top:14px;padding:14px;border-radius:12px;background:#f1f8f8}
+.about-total small{display:block;color:var(--ink-soft,#4f6d75);font-weight:600}
+.about-total strong{font:600 1.4rem Fraunces,Georgia,serif}
