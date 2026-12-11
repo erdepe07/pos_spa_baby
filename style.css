@@ -428,3 +428,11 @@ dialog.modal{border:0;border-radius:20px;padding:0;width:min(560px,94vw);max-hei
 .about-total{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:6px 14px;margin-top:14px;padding:14px;border-radius:12px;background:#f1f8f8}
 .about-total small{display:block;color:var(--ink-soft,#4f6d75);font-weight:600}
 .about-total strong{font:600 1.4rem Fraunces,Georgia,serif}
+.about-prices{margin-top:16px;padding:14px;border-radius:12px;background:#f1f8f8;display:grid;gap:14px}
+.about-prices h3{margin:0;font:600 1.05rem Fraunces,Georgia,serif}
+.price-group{display:grid;gap:6px}
+.price-group small{color:var(--ink-soft,#4f6d75);font-weight:500}
+.price-group ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.price-group li{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px dashed #cfe0e2}
+.price-group li:last-child{border-bottom:0}
+.price-group b{font-weight:700}
